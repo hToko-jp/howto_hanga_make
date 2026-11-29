@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>木版画のやり方インフォグラフィック</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+
+      :root {
+        --paper: #fdfcf8;
+        --paper-2: #f4efe3;
+        --ink: #23201b;
+        --ink-soft: #4c463c;
+        --wood: #a06a35;
+        --wood-dark: #7c4f22;
+        --wood-board: #d9a860;
+        --wood-board-2: #c08c3e;
+        --shu: #c73e2e;
+        --shu-dark: #a02c20;
+        --line: #ddd3bd;
+        --card: #ffffff;
+        --accent-soft: #fbeae7;
+        --gray-carve: #b9b2a4;
+        --shadow: 0 2px 10px rgba(60, 42, 10, 0.10);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --paper: #1d1a16;
+          --paper-2: #26221c;
+          --ink: #f2ecdf;
+          --ink-soft: #c9c0ab;
+          --wood: #d29a55;
+          --wood-dark: #e0aa63;
+          --wood-board: #8a5f27;
+          --wood-board-2: #75501f;
+          --shu: #e86a58;
+          --shu-dark: #f08574;
+          --line: #453d30;
+          --card: #2a261f;
+          --accent-soft: #3d2723;
+          --gray-carve: #6f675a;
+          --shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: "M PLUS Rounded 1c", "Hiragino Maru Gothic ProN", sans-serif;
+        font-size: 17px;
+        line-height: 1.75;
+      }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px 64px; }
+
+      /* ---------- ヘッダー ---------- */
+      header { padding: 40px 0 8px; text-align: center; }
+      .hanko {
+        display: inline-block;
+        background: var(--shu);
+        color: #fff;
+        font-family: "Shippori Mincho B1", serif;
+        font-weight: 800;
+        font-size: 15px;
+        letter-spacing: 0.35em;
+        padding: 6px 14px 6px 18px;
+        border-radius: 6px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-family: "Shippori Mincho B1", serif;
+        font-weight: 800;
+        font-size: clamp(38px, 7.5vw, 62px);
+        line-height: 1.2;
+        margin: 0 0 6px;
+        letter-spacing: 0.04em;
+      }
+      h1 .accent { color: var(--shu); }
+      .lead {
+        font-size: clamp(16px, 2.6vw, 20px);
+        font-weight: 700;
+        color: var(--ink-soft);
+        margin: 0 auto;
+        max-width: 640px;
+      }
+      .lead strong { color: var(--ink); }
+      .video-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 18px;
+        padding: 10px 20px;
+        min-height: 44px;
+        border: 2px solid var(--ink);
+        border-radius: 999px;
+        color: var(--ink);
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 15px;
+        background: var(--card);
+      }
+      .video-link:hover { background: var(--paper-2); }
+      .video-link .play {
+        width: 0; height: 0;
+        border-left: 11px solid var(--shu);
+        border-top: 7px solid transparent;
+        border-bottom: 7px solid transparent;
+      }
+      .video-links { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: center; }
+      .step-video {
+        display: inline-block;
+        margin-top: 12px;
+        font-weight: 800;
+        font-size: 15.5px;
+        color: var(--shu-dark);
+        text-underline-offset: 3px;
+      }
+
+      /* ---------- セクション見出し ---------- */
+      section { margin-top: 56px; }
+      .sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 18px; }
+      .sec-head h2 {
+        font-family: "Shippori Mincho B1", serif;
+        font-size: clamp(26px, 4.5vw, 34px);
+        font-weight: 800;
+        margin: 0;
+        letter-spacing: 0.03em;
+      }
+      .sec-head .no {
+        font-family: "Shippori Mincho B1", serif;
+        font-weight: 800;
+        color: var(--shu);
+        font-size: clamp(20px, 3.5vw, 26px);
+      }
+      .sec-head::after {
+        content: "";
+        flex: 1;
+        border-top: 3px solid var(--ink);
+        transform: translateY(-6px);
+      }
+
+      /* ---------- 大原則 ---------- */
+      .principle {
+        background: var(--card);
+        border: 2.5px solid var(--ink);
+        border-radius: 14px;
+        box-shadow: var(--shadow);
+        padding: 22px 22px 10px;
+      }
+      .principle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 28px; }
+      @media (max-width: 720px) { .principle-grid { grid-template-columns: 1fr; } }
+      .principle h3 { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+      .principle p { margin: 0 0 14px; color: var(--ink-soft); font-weight: 500; }
+      .principle .big { font-size: 22px; font-weight: 800; color: var(--ink); }
+      .principle .white-word { background: var(--paper-2); border: 1.5px solid var(--ink); border-radius: 6px; padding: 0 8px; }
+      .principle .black-word { background: var(--ink); color: var(--paper); border-radius: 6px; padding: 0 8px; }
+      .principle svg { width: 100%; height: auto; display: block; }
+      .fig-cap { text-align: center; font-size: 14px; font-weight: 700; color: var(--ink-soft); margin: 2px 0 12px; }
+
+      /* ---------- 流れ ---------- */
+      .flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+      @media (max-width: 860px) { .flow { grid-template-columns: repeat(3, 1fr); } }
+      @media (max-width: 480px) { .flow { grid-template-columns: repeat(2, 1fr); } }
+      .flow a {
+        text-decoration: none;
+        color: var(--ink);
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 8px 10px;
+        text-align: center;
+        display: block;
+        min-height: 44px;
+      }
+      .flow a:hover { border-color: var(--wood); }
+      .flow .f-no {
+        display: inline-flex; align-items: center; justify-content: center;
+        width: 34px; height: 34px; border-radius: 50%;
+        background: var(--shu); color: #fff;
+        font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 18px;
+        margin-bottom: 6px;
+      }
+      .flow .f-name { display: block; font-weight: 800; font-size: 15.5px; line-height: 1.45; }
+      .flow .f-tool { display: block; font-size: 13px; color: var(--ink-soft); font-weight: 700; margin-top: 2px; }
+
+      /* ---------- 道具 ---------- */
+      .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+      @media (max-width: 860px) { .tools { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 430px) { .tools { grid-template-columns: 1fr; } }
+      .tool {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 18px 16px 14px;
+        text-align: center;
+        box-shadow: var(--shadow);
+      }
+      .tool svg { width: 92px; height: auto; }
+      .tool h3 { margin: 8px 0 4px; font-size: 21px; font-weight: 800; }
+      .tool .role { font-weight: 800; color: var(--shu-dark); font-size: 15px; margin: 0 0 6px; }
+      .tool p { margin: 0; font-size: 15px; color: var(--ink-soft); font-weight: 500; text-align: left; }
+
+      /* ---------- 安全 ---------- */
+      .safety {
+        background: var(--accent-soft);
+        border: 2.5px solid var(--shu);
+        border-radius: 14px;
+        padding: 20px 22px 8px;
+      }
+      .safety ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 30px; }
+      @media (max-width: 720px) { .safety ul { grid-template-columns: 1fr; } }
+      .safety li { font-weight: 700; font-size: 16.5px; padding: 8px 0 8px 34px; position: relative; }
+      .safety li::before {
+        content: "！";
+        position: absolute; left: 0; top: 8px;
+        width: 24px; height: 24px; border-radius: 50%;
+        background: var(--shu); color: #fff;
+        font-weight: 800; font-size: 15px;
+        display: flex; align-items: center; justify-content: center;
+      }
+
+      /* ---------- ステップ ---------- */
+      .step {
+        background: var(--card);
+        border: 2px solid var(--line);
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        padding: 24px;
+        margin-bottom: 22px;
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 8px 30px;
+        scroll-margin-top: 16px;
+      }
+      @media (max-width: 820px) { .step { grid-template-columns: 1fr; padding: 20px; } }
+      .step .s-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+      .step .s-no {
+        flex: none;
+        width: 52px; height: 52px; border-radius: 50%;
+        background: var(--shu); color: #fff;
+        font-family: "Shippori Mincho B1", serif; font-weight: 800; font-size: 27px;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .step h3 { margin: 0; font-size: clamp(23px, 4vw, 29px); font-weight: 800; letter-spacing: 0.02em; }
+      .badge {
+        background: var(--shu); color: #fff;
+        font-size: 13.5px; font-weight: 800;
+        padding: 3px 12px; border-radius: 999px;
+        letter-spacing: 0.06em;
+      }
+      .badge.tool-badge { background: var(--wood-dark); }
+      @media (prefers-color-scheme: dark) { .badge.tool-badge { background: var(--wood); color: #241a0c; } }
+      .step .body p { margin: 10px 0; font-weight: 500; color: var(--ink-soft); }
+      .step .body p strong { color: var(--ink); }
+      .points { list-style: none; margin: 12px 0 4px; padding: 0; }
+      .points li {
+        font-weight: 700; padding: 7px 0 7px 30px; position: relative; font-size: 16.5px;
+      }
+      .points li::before {
+        content: "";
+        position: absolute; left: 2px; top: 15px;
+        width: 11px; height: 11px; border-radius: 3px;
+        background: var(--wood);
+        transform: rotate(45deg);
+      }
+      .step figure { margin: 0; align-self: start; }
+      .step figure svg {
+        width: 100%; height: auto; display: block;
+        background: var(--paper-2);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+      }
+      .step figcaption { text-align: center; font-size: 13.5px; font-weight: 700; color: var(--ink-soft); margin-top: 6px; }
+      .step.hero-step { border: 3px solid var(--shu); }
+
+      /* ---------- 仕上げ・出典 ---------- */
+      .finish {
+        background: var(--ink); color: var(--paper);
+        border-radius: 16px; padding: 26px 28px;
+        text-align: center;
+      }
+      .finish h2 { font-family: "Shippori Mincho B1", serif; margin: 0 0 8px; font-size: clamp(24px, 4.5vw, 32px); }
+      .finish p { margin: 0; font-weight: 500; opacity: 0.92; }
+      footer { margin-top: 40px; font-size: 14px; color: var(--ink-soft); font-weight: 500; }
+      footer a { color: var(--wood-dark); font-weight: 700; overflow-wrap: anywhere; }
+      footer li { margin-bottom: 6px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <header>
+        <span class="hanko">図画工作</span>
+        <h1>木版画の<span class="accent">やり方</span></h1>
+        <p class="lead">図工人の動画2本（「下絵を描く」と「木版画の彫り方解説」）のまとめ。<br />
+        <strong>自画像</strong>を彫る活動を例に、<strong>下絵から刷り上がりまでの全工程</strong>を、図で分かりやすく紹介します。</p>
+        <div class="video-links">
+          <a class="video-link" href="https://www.youtube.com/watch?v=zu9WwAkerEQ&list=PL4f1FeZAsUh_KVL9c-vpNzI9hrkbzbvmO&index=6" target="_blank" rel="noopener"><span class="play"></span>下絵の動画を見る（YouTube）</a>
+          <a class="video-link" href="https://www.youtube.com/watch?v=FWOwt_plT4s&list=PL4f1FeZAsUh_KVL9c-vpNzI9hrkbzbvmO" target="_blank" rel="noopener"><span class="play"></span>彫り方の動画を見る（YouTube）</a>
+        </div>
+      </header>
+
+      <!-- 大原則 -->
+      <section aria-label="木版画の大原則">
+        <div class="sec-head"><span class="no">その前に</span><h2>木版画の大原則</h2></div>
+        <div class="principle">
+          <div class="principle-grid">
+            <div>
+              <h3>彫ったところが <span class="big"><span class="white-word">白</span>、残したところが <span class="black-word">黒</span></span></h3>
+              <p>インキは、彫らずに残した「高いところ」にだけ付きます。彫って低くなったところにはインキが付かないので、紙には白く写ります。彫る前に「どこを白くしたいか」を考えるのがコツです。</p>
+            </div>
+            <div>
+              <h3>刷ると <span class="big">左右が反対</span> になる</h3>
+              <p>版木の絵は、紙に写すと鏡に映したように左右反対になります。文字を入れるときは特に注意。下絵を版木に写すときに反対になるので、そのまま彫れば正しく読めます。</p>
+            </div>
+          </div>
+          <svg viewBox="0 0 640 170" role="img" aria-label="版木の断面図：残した部分にインキが付き、彫った部分は白くなる">
+            <rect x="30" y="96" width="580" height="46" rx="4" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+            <path d="M120 96 L150 128 L180 96 Z" fill="var(--paper)" stroke="var(--wood-dark)" stroke-width="2"/>
+            <path d="M330 96 L370 134 L410 96 Z" fill="var(--paper)" stroke="var(--wood-dark)" stroke-width="2"/>
+            <path d="M470 96 L495 122 L520 96 Z" fill="var(--paper)" stroke="var(--wood-dark)" stroke-width="2"/>
+            <rect x="30" y="86" width="90" height="10" fill="var(--ink)"/>
+            <rect x="180" y="86" width="150" height="10" fill="var(--ink)"/>
+            <rect x="410" y="86" width="60" height="10" fill="var(--ink)"/>
+            <rect x="520" y="86" width="90" height="10" fill="var(--ink)"/>
+            <text x="75" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">インキが付く</text>
+            <text x="75" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">黒くなる</text>
+            <text x="370" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="var(--shu)">彫ったところ</text>
+            <path d="M370 50 L370 82" stroke="var(--shu)" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="370" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">白くなる</text>
+            <text x="565" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">インキが付く</text>
+            <text x="565" y="162" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)">黒くなる</text>
+          </svg>
+          <p class="fig-cap">版木を横から見た図（断面）</p>
+        </div>
+      </section>
+
+      <!-- 全体の流れ -->
+      <section aria-label="全体の流れ">
+        <div class="sec-head"><span class="no">全体</span><h2>作り方の流れ・全6工程</h2></div>
+        <nav class="flow">
+          <a href="#step1"><span class="f-no">1</span><span class="f-name">下絵を描く</span><span class="f-tool">紙・カーボン紙・マーカー</span></a>
+          <a href="#step2"><span class="f-no">2</span><span class="f-name">線の横を彫る</span><span class="f-tool">三角刀</span></a>
+          <a href="#step3"><span class="f-no">3</span><span class="f-name">線に向かって彫る</span><span class="f-tool">丸刀</span></a>
+          <a href="#step4"><span class="f-no">4</span><span class="f-name">顔の中を彫る</span><span class="f-tool">丸刀・平刀</span></a>
+          <a href="#step5"><span class="f-no">5</span><span class="f-name">まわりを彫る</span><span class="f-tool">丸刀・平刀</span></a>
+          <a href="#step6"><span class="f-no">6</span><span class="f-name">刷り取る</span><span class="f-tool">インキ・ローラー・バレン</span></a>
+        </nav>
+      </section>
+
+      <!-- 道具 -->
+      <section aria-label="彫刻刀の種類">
+        <div class="sec-head"><span class="no">道具</span><h2>彫刻刀の種類と役わり</h2></div>
+        <div class="tools">
+          <div class="tool">
+            <svg viewBox="0 0 120 96" role="img" aria-label="三角刀の刃先（V字型）">
+              <rect x="46" y="6" width="28" height="34" rx="9" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <path d="M48 40 L60 84 L72 40 L66 40 L60 58 L54 40 Z" fill="#9aa3ab" stroke="#5d666e" stroke-width="2"/>
+            </svg>
+            <h3>三角刀</h3>
+            <p class="role">線を彫る刀</p>
+            <p>刃先がV字型。細い線や輪郭の横を彫るのに使います。木版画で一番よく使う刀です。</p>
+          </div>
+          <div class="tool">
+            <svg viewBox="0 0 120 96" role="img" aria-label="丸刀の刃先（U字型）">
+              <rect x="46" y="6" width="28" height="34" rx="9" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <path d="M48 40 L48 66 Q48 86 60 86 Q72 86 72 66 L72 40 L64 40 L64 64 Q64 74 60 74 Q56 74 56 64 L56 40 Z" fill="#9aa3ab" stroke="#5d666e" stroke-width="2"/>
+            </svg>
+            <h3>丸刀</h3>
+            <p class="role">広く彫る刀</p>
+            <p>刃先がU字型。広い面を早く彫れます。大きさの違う丸刀を使い分けます。</p>
+          </div>
+          <div class="tool">
+            <svg viewBox="0 0 120 96" role="img" aria-label="平刀の刃先（まっすぐ）">
+              <rect x="46" y="6" width="28" height="34" rx="9" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <path d="M48 40 L48 82 L72 82 L72 40 L64 40 L64 70 L56 70 L56 40 Z" fill="#9aa3ab" stroke="#5d666e" stroke-width="2"/>
+            </svg>
+            <h3>平刀</h3>
+            <p class="role">平らにならす刀</p>
+            <p>刃先がまっすぐ。彫った面を平らに整えたり、広いところを浅く彫ったりします。</p>
+          </div>
+          <div class="tool">
+            <svg viewBox="0 0 120 96" role="img" aria-label="印刀の刃先（片刃）">
+              <rect x="46" y="6" width="28" height="34" rx="9" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <path d="M48 40 L72 40 L72 82 L48 58 Z" fill="#9aa3ab" stroke="#5d666e" stroke-width="2"/>
+            </svg>
+            <h3>印刀</h3>
+            <p class="role">切り込みを入れる刀</p>
+            <p>刃が斜めについた刀。彫り始めの切り込みを入れたり、輪郭を切り離したりします。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 安全 -->
+      <section aria-label="安全の約束">
+        <div class="sec-head"><span class="no">安全</span><h2>彫刻刀の安全な使い方</h2></div>
+        <div class="safety">
+          <ul>
+            <li>刃の進む先に、手や指を絶対に置かない</li>
+            <li>刃を人に向けて持たない・振り回さない</li>
+            <li>版木をしっかり押さえ、体から離す方向に彫る</li>
+            <li>使わないときは刃をケースにしまう</li>
+            <li>彫刻刀を持ったまま歩かない・立たない</li>
+            <li>刃が欠けたら先生に知らせる</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ステップ -->
+      <section aria-label="作り方の手順">
+        <div class="sec-head"><span class="no">手順</span><h2>自画像木版画の作り方</h2></div>
+
+        <article class="step hero-step" id="step1">
+          <div class="body">
+            <div class="s-top"><span class="s-no">1</span><h3>下絵を描く</h3><span class="badge">2本目の動画</span><span class="badge tool-badge">紙・カーボン紙・マーカー</span></div>
+            <p>彫り始める前の<strong>準備の工程</strong>です。動画では、<strong>①紙に下絵を描く → ②カーボン紙で版木に写す → ③マーカーで線を太くする</strong>、という3つの流れで進みます。ここで線をはっきりさせておくと、あとの彫りがぐっと楽になります。</p>
+            <p><strong>① 紙に描く（動画 0:51〜）</strong>：まず紙の上に自画像の下絵を描きます。動画には自画像の描き方の一例も紹介されています。版画は細かすぎる絵が彫りにくいので、<strong>線ははっきり、形は大きく</strong>描くのがポイントです。</p>
+            <p><strong>② 版木に写す（動画 2:19〜）</strong>：描けたら、紙と版木の間に<strong>カーボン紙</strong>をはさみ、上から線をなぞって版木に写します。写した絵は左右反対になっていますが、そのまま彫れば刷ったときに正しい向きになります。</p>
+            <p><strong>③ 線を太くする（動画 2:52〜）</strong>：写した線の上を<strong>マーカー</strong>でなぞって、線を太くはっきりさせます。彫るときに線が見えやすくなり、残したい輪郭を消しにくくなります。</p>
+            <ul class="points">
+              <li>黒く残したいところ・白く彫りたいところを決めておく</li>
+              <li>細かい線や小さい形は思い切って省く</li>
+              <li>題材は自画像以外でもOK。動画でも、ほかの楽しい題材がたくさんあることや、自画像は特に4年生には難しい場合があることが紹介されています</li>
+            </ul>
+            <a class="step-video" href="https://www.youtube.com/watch?v=zu9WwAkerEQ&list=PL4f1FeZAsUh_KVL9c-vpNzI9hrkbzbvmO&index=6" target="_blank" rel="noopener">この工程の動画を見る（YouTube）</a>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="紙に下絵を描き、カーボン紙で版木に写し、マーカーで線を太くする3段階の図">
+              <defs><marker id="arrS1" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="var(--shu)"/></marker></defs>
+              <rect x="6" y="30" width="88" height="118" rx="6" fill="var(--card)" stroke="var(--ink-soft)" stroke-width="2"/>
+              <circle cx="50" cy="76" r="21" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+              <circle cx="42" cy="71" r="3" fill="var(--ink)"/><circle cx="58" cy="71" r="3" fill="var(--ink)"/>
+              <path d="M41 86 Q50 93 59 86" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M24 136 Q50 114 76 136" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+              <text x="50" y="170" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">紙に描く</text>
+              <text x="50" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-soft)">動画 0:51〜</text>
+              <path d="M98 89 L110 89" stroke="var(--shu)" stroke-width="3.5" marker-end="url(#arrS1)"/>
+              <rect x="112" y="24" width="88" height="118" rx="6" fill="var(--gray-carve)" opacity="0.55"/>
+              <rect x="118" y="30" width="88" height="118" rx="6" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <circle cx="162" cy="76" r="21" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+              <circle cx="154" cy="71" r="3" fill="var(--ink)"/><circle cx="170" cy="71" r="3" fill="var(--ink)"/>
+              <path d="M153 86 Q162 93 171 86" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M136 136 Q162 114 188 136" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+              <text x="162" y="170" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">版木に写す</text>
+              <text x="162" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-soft)">カーボン紙・2:19〜</text>
+              <path d="M210 89 L222 89" stroke="var(--shu)" stroke-width="3.5" marker-end="url(#arrS1)"/>
+              <rect x="226" y="30" width="88" height="118" rx="6" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <circle cx="270" cy="76" r="21" fill="none" stroke="var(--ink)" stroke-width="6"/>
+              <circle cx="262" cy="71" r="3.5" fill="var(--ink)"/><circle cx="278" cy="71" r="3.5" fill="var(--ink)"/>
+              <path d="M260 86 Q270 94 280 86" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M244 136 Q270 112 296 136" fill="none" stroke="var(--ink)" stroke-width="6"/>
+              <text x="270" y="170" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">線を太くする</text>
+              <text x="270" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink-soft)">マーカー・2:52〜</text>
+            </svg>
+            <figcaption>紙に描く → カーボン紙で写す（左右反対）→ マーカーで線を太く</figcaption>
+          </figure>
+        </article>
+
+        <article class="step hero-step" id="step2">
+          <div class="body">
+            <div class="s-top"><span class="s-no">2</span><h3>線の横を彫る</h3><span class="badge">1本目の動画の中心</span><span class="badge tool-badge">三角刀</span></div>
+            <p>輪郭をきれいに、はっきりと表すために、<strong>三角刀で輪郭の線の「横」を線彫り</strong>していきます。線そのものは黒く残したいので、線を彫って消してしまわないよう、線のすぐ横に刃を入れるのが大切です。</p>
+            <p>頭の髪のように<strong>黒く塗りつぶす所以外は、線の両側を彫り</strong>ます。両側を彫ると、真ん中に残った線がくっきりと浮かび上がります。</p>
+            <ul class="points">
+              <li>三角刀は浅く寝かせ気味に持ち、少しずつ進める</li>
+              <li>線に刃が食い込んだら、少し離して彫り直す</li>
+              <li>曲がるところは版木を回しながら彫るとスムーズ</li>
+            </ul>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="線の両側を三角刀で彫る拡大図">
+              <rect x="14" y="14" width="292" height="150" rx="8" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <path d="M40 130 Q160 20 280 120" fill="none" stroke="var(--ink)" stroke-width="13" stroke-linecap="round"/>
+              <path d="M40 148 Q160 38 280 138" fill="none" stroke="var(--paper)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M40 112 Q160 2 280 102" fill="none" stroke="var(--paper)" stroke-width="7" stroke-linecap="round"/>
+              <text x="160" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">黒い線の「両側」を彫る → 線が残る</text>
+              <circle cx="88" cy="86" r="15" fill="none" stroke="var(--shu)" stroke-width="3"/>
+              <text x="88" y="92" text-anchor="middle" font-size="15" font-weight="800" fill="var(--shu)">V</text>
+            </svg>
+            <figcaption>三角刀のV字の溝を、線の両側に入れる</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="step3">
+          <div class="body">
+            <div class="s-top"><span class="s-no">3</span><h3>線に向かって彫る</h3><span class="badge tool-badge">丸刀</span></div>
+            <p>線の横を三角刀で彫っただけでは、中を彫っている途中で<strong>輪郭線を傷つけてしまう</strong>ことがあります。そこで、輪郭線の近くに、<strong>三角刀で彫った線に向かって丸刀</strong>を入れておきます。</p>
+            <p>こうしておくと、中を大きく彫るときも輪郭線が守られ、<strong>輪郭がきれいに浮かび上がり</strong>ます。この「線に向かって彫る」方法は、木彫の彫り方にもつながる大切な技術です。</p>
+            <ul class="points">
+              <li>丸刀は線に「向かって」進め、線の手前で止める</li>
+              <li>勢い余って線を越えないよう、力を抜いて浅く</li>
+            </ul>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="三角刀の溝に向かって丸刀で彫る図">
+              <rect x="14" y="14" width="292" height="150" rx="8" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <path d="M30 60 L290 60" stroke="var(--ink)" stroke-width="11"/>
+              <path d="M30 76 L290 76" stroke="var(--paper)" stroke-width="6"/>
+              <defs><marker id="arr3" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="var(--shu)"/></marker></defs>
+              <path d="M80 140 L80 92" stroke="var(--shu)" stroke-width="4" marker-end="url(#arr3)"/>
+              <path d="M150 140 L150 92" stroke="var(--shu)" stroke-width="4" marker-end="url(#arr3)"/>
+              <path d="M220 140 L220 92" stroke="var(--shu)" stroke-width="4" marker-end="url(#arr3)"/>
+              <path d="M66 146 Q80 132 94 146" fill="none" stroke="var(--ink-soft)" stroke-width="3"/>
+              <path d="M136 146 Q150 132 164 146" fill="none" stroke="var(--ink-soft)" stroke-width="3"/>
+              <path d="M206 146 Q220 132 234 146" fill="none" stroke="var(--ink-soft)" stroke-width="3"/>
+              <text x="160" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">丸刀を溝に向かって入れる</text>
+            </svg>
+            <figcaption>線を守る「止め」の溝を作る</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="step4">
+          <div class="body">
+            <div class="s-top"><span class="s-no">4</span><h3>顔の中を彫る</h3><span class="badge tool-badge">丸刀・平刀</span></div>
+            <p>木版画は、<strong>彫った跡そのものが刷ったときにも表れます</strong>。そこで顔の中を彫るときは、ほっぺたのふくらみや鼻の高さなど、<strong>顔の立体感が感じられるような方向</strong>を考えながら彫っていきます。</p>
+            <p>顔の丸みに沿って刃を進めると、彫り跡が光と影のように見え、平らな絵に立体感が生まれます。</p>
+            <ul class="points">
+              <li>顔の丸みに沿って、カーブする方向に彫る</li>
+              <li>目・鼻・口の線は消さないよう周りを少しずつ</li>
+            </ul>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="顔の丸みに沿って彫る図">
+              <rect x="60" y="10" width="200" height="200" rx="8" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <circle cx="160" cy="105" r="72" fill="none" stroke="var(--ink)" stroke-width="6"/>
+              <circle cx="134" cy="92" r="4" fill="var(--ink)"/><circle cx="186" cy="92" r="4" fill="var(--ink)"/>
+              <path d="M146 128 Q160 138 174 128" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+              <path d="M100 70 Q92 105 102 140" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M220 70 Q228 105 218 140" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M118 158 Q160 176 202 158" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
+              <path d="M112 46 Q160 30 208 46" fill="none" stroke="var(--paper)" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <figcaption>顔の丸みに沿った彫り跡が立体感を作る</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="step5">
+          <div class="body">
+            <div class="s-top"><span class="s-no">5</span><h3>まわりを彫る</h3><span class="badge tool-badge">丸刀・平刀</span></div>
+            <p>背景は、実際の景色を彫っても、<strong>空気の流れのような感覚的なもの</strong>を彫ってもかまいません。顔の部分は白と黒がはっきり分かれていますが、背景や服は<strong>真っ白・真っ黒にならないよう、すき間をあけて彫る部分を多く</strong>しましょう。</p>
+            <p>すき間をあけて彫った部分は、見る人に<strong>灰色に似た印象</strong>を与えます。白と黒だけの木版画に、もう一色あるような深みのある表現になります。</p>
+            <ul class="points">
+              <li>彫る線の間かくで「灰色」の濃さを変えられる</li>
+              <li>顔より目立たないよう、背景は控えめに</li>
+            </ul>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="背景をすき間をあけて彫り、灰色に見せる図">
+              <rect x="14" y="14" width="292" height="150" rx="8" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <circle cx="160" cy="89" r="42" fill="var(--ink)"/>
+              <path d="M34 40 L110 40 M34 66 L104 66 M34 92 L100 92 M34 118 L104 118 M34 144 L112 144" stroke="var(--paper)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M212 40 L288 40 M218 66 L288 66 M222 92 L288 92 M218 118 L288 118 M210 144 L288 144" stroke="var(--paper)" stroke-width="7" stroke-linecap="round"/>
+              <text x="160" y="196" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">すき間をあけて彫る → 灰色に見える</text>
+            </svg>
+            <figcaption>彫り残しの黒と彫った白で「灰色」を作る</figcaption>
+          </figure>
+        </article>
+
+        <article class="step" id="step6">
+          <div class="body">
+            <div class="s-top"><span class="s-no">6</span><h3>刷り取る</h3><span class="badge tool-badge">インキ・ローラー・バレン</span></div>
+            <p>彫り上がったら、いよいよ印刷です。版木に<strong>版画インキ</strong>を付け、刷り紙をのせて<strong>バレン</strong>でこすり、刷り取ります。</p>
+            <p>ポイントは、<strong>インキの量</strong>と<strong>ローラーの転がし方</strong>、そして<strong>バレンの使い方</strong>。インキは薄く均一に伸ばし、紙をずらさないよう押さえながら、バレンを円を描くように動かして全体をこすります。</p>
+            <ul class="points">
+              <li>インキは出しすぎない。ローラーで薄く均一に</li>
+              <li>紙をのせたら動かさない。端を押さえてこする</li>
+              <li>そっと紙をはがして、刷り具合を確かめる</li>
+            </ul>
+          </div>
+          <figure>
+            <svg viewBox="0 0 320 220" role="img" aria-label="バレンでこすって刷り取る図">
+              <rect x="34" y="118" width="252" height="34" rx="5" fill="var(--wood-board)" stroke="var(--wood-dark)" stroke-width="2"/>
+              <rect x="34" y="110" width="252" height="9" fill="var(--ink)"/>
+              <rect x="26" y="66" width="268" height="46" rx="5" fill="var(--card)" stroke="var(--ink-soft)" stroke-width="2"/>
+              <circle cx="160" cy="52" r="30" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="2.5"/>
+              <circle cx="160" cy="52" r="17" fill="none" stroke="var(--ink-soft)" stroke-width="2"/>
+              <path d="M104 34 Q84 52 104 70" fill="none" stroke="var(--shu)" stroke-width="3.5" marker-end="url(#arr6)"/>
+              <path d="M216 34 Q236 52 216 70" fill="none" stroke="var(--shu)" stroke-width="3.5" marker-end="url(#arr6)"/>
+              <defs><marker id="arr6" markerWidth="9" markerHeight="9" refX="6" refY="3" orient="auto"><path d="M0 0 L7 3 L0 6 Z" fill="var(--shu)"/></marker></defs>
+              <text x="160" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">紙の上からバレンで円を描くようにこする</text>
+              <text x="160" y="204" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink-soft)">下から：版木・インキ・刷り紙・バレン</text>
+            </svg>
+            <figcaption>バレンでまんべんなくこするのが仕上げの決め手</figcaption>
+          </figure>
+        </article>
+      </section>
+
+      <div class="finish">
+        <h2>刷り上がり！</h2>
+        <p>紙をそっとはがすと、左右正しくなった自画像が現れます。<br />同じ版木から何枚も刷れるのが版画の楽しさ。インキの量や色を変えて、2枚目・3枚目にも挑戦してみましょう。</p>
+      </div>
+
+      <footer>
+        <p>出典・参考</p>
+        <ul>
+          <li>動画「下絵を描く」（図工人・YouTube）— <a href="https://www.youtube.com/watch?v=zu9WwAkerEQ&list=PL4f1FeZAsUh_KVL9c-vpNzI9hrkbzbvmO&index=6" target="_blank" rel="noopener">https://www.youtube.com/watch?v=zu9WwAkerEQ</a></li>
+          <li>動画「小学校図工 木版画の彫り方解説1」（図工人・YouTube）— <a href="https://www.youtube.com/watch?v=FWOwt_plT4s&list=PL4f1FeZAsUh_KVL9c-vpNzI9hrkbzbvmO" target="_blank" rel="noopener">https://www.youtube.com/watch?v=FWOwt_plT4s</a></li>
+          <li>図工人「彫刻刀の使い方と木版画作品制作方法のビデオ解説」— <a href="https://zukoujin.com/kisomokuhan02/" target="_blank" rel="noopener">https://zukoujin.com/kisomokuhan02/</a></li>
+        </ul>
+        <p>このページは上記の動画シリーズ（下絵を描く／線の横を彫る／線に向かって彫る／顔の中を彫る／まわりを彫る／刷り取る）の内容をまとめたものです。</p>
+      </footer>
+
+    </div>
+  </body>
+</html>
